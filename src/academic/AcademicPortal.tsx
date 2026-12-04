@@ -26,7 +26,7 @@ const additionalSites = [
   {
     id: 'avalium',
     name: 'Avalium',
-    url: 'https://avalium.netlify.app/',
+    url: 'https://avalium.brunoperillo.com/',
     description: {
       pt: 'Crie provas objetivas, gere cartões-resposta e corrija as avaliações.',
       en: 'Create multiple-choice exams, generate answer sheets, and grade submissions.',
