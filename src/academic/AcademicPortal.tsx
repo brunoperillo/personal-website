@@ -14,10 +14,57 @@ const navigation: {id:Section;icon:'book'|'search'|'heart'|'file'|'user';pt:stri
   {id:'sobre',icon:'user',pt:'Sobre',en:'About'},
 ];
 const additionalSites = [
-  { name: 'CronoProva', url: 'https://cronoprova.netlify.app/' },
-  { name: 'Avalium', url: 'https://avalium.netlify.app/' },
+  {
+    id: 'cronoprova',
+    name: 'CronoProva',
+    url: 'https://cronoprova.netlify.app/',
+    description: {
+      pt: 'Painel para projetar o relógio, a contagem regressiva e as orientações durante a prova.',
+      en: 'Project a clock, countdown, and instructions during an exam.',
+    },
+  },
+  {
+    id: 'avalium',
+    name: 'Avalium',
+    url: 'https://avalium.netlify.app/',
+    description: {
+      pt: 'Crie provas objetivas, gere cartões-resposta e corrija as avaliações.',
+      en: 'Create multiple-choice exams, generate answer sheets, and grade submissions.',
+    },
+  },
 ];
 const phrase = (lang:Lang,pt:string,en:string) => lang==='pt'?pt:en;
+const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
+  const [showTooltips,setShowTooltips] = useState(true);
+  useEffect(() => {
+    const dismissTooltips = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowTooltips(false);
+    };
+    window.addEventListener('keydown', dismissTooltips);
+    return () => window.removeEventListener('keydown', dismissTooltips);
+  }, []);
+  return (
+    <section className="additional-sites" aria-labelledby="additional-sites-title">
+      <h2 id="additional-sites-title">{phrase(lang, 'Sites e ferramentas', 'Sites and tools')}</h2>
+      <div className="additional-site-links" data-tooltips={showTooltips}>
+        {additionalSites.map(site => {
+          const descriptionId = `tool-description-${site.id}`;
+          return (
+            <div className="additional-site" key={site.id} onMouseEnter={() => setShowTooltips(true)} onFocus={() => setShowTooltips(true)}>
+              <a className="additional-site-link" href={site.url} aria-describedby={descriptionId}>
+                <img src={`/logos/${site.id}.svg`} width="26" height="26" alt=""/>
+                {site.name}<SiteIcon name="external" size={16}/>
+              </a>
+              <div className="additional-site-tooltip" id={descriptionId} role="tooltip">
+                <span>{site.description[lang]}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
 const sectionFromHash = (): Section => {
   const value=window.location.hash.slice(1).split('/')[0];
   const known:Section[]=['inicio','ensino','pesquisa','extensao','publicacoes','sobre'];
@@ -93,10 +140,9 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
           <h1 className="hero-name" data-v2="name">Bruno Monserrat Perillo</h1>
           <p className="hero-role" data-v2="title">{t(profile.title,lang)}</p>
         </div>
-        <aside className="hero-profile" aria-label={phrase(lang,'Fotografia, perfis e contatos','Portrait, profiles and contacts')}>
-          <div className="profile-portrait"><img src="/profile.jpg" alt={phrase(lang,'Retrato de Bruno Monserrat Perillo','Portrait of Bruno Monserrat Perillo')}/></div>
+        <div className="hero-contacts">
           <SocialLinks lang={lang}/>
-        </aside>
+        </div>
       </div>
       <div className="home-rule" aria-hidden="true"/>
       <nav className="main-icons" aria-label={phrase(lang,'Seções do site','Website sections')}>
@@ -105,16 +151,7 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
           <span className="main-icon-label">{item[lang]}</span>
         </button>)}
       </nav>
-      <section className="additional-sites" aria-labelledby="additional-sites-title">
-        <h2 id="additional-sites-title">{phrase(lang, 'Sites e ferramentas', 'Sites and tools')}</h2>
-        <div className="additional-site-links">
-          {additionalSites.map(site => (
-            <a className="additional-site-link" key={site.name} href={site.url}>
-              {site.name}<SiteIcon name="external" size={16}/>
-            </a>
-          ))}
-        </div>
-      </section>
+      <AdditionalSites lang={lang}/>
     </main> : <>
       <header className="inner-header">
         <button className="brand-home" onClick={()=>nav('inicio')} aria-label={phrase(lang,'Página inicial','Home')} title={phrase(lang,'Página inicial','Home')}><SiteIcon name="home" size={19}/></button>
