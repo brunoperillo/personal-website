@@ -13,6 +13,10 @@ const navigation: {id:Section;icon:'book'|'search'|'heart'|'file'|'user';pt:stri
   {id:'publicacoes',icon:'file',pt:'Publicações',en:'Publications'},
   {id:'sobre',icon:'user',pt:'Sobre',en:'About'},
 ];
+const additionalSites = [
+  { name: 'CronoProva', url: 'https://cronoprova.netlify.app/' },
+  { name: 'Avalium', url: 'https://avalium.netlify.app/' },
+];
 const phrase = (lang:Lang,pt:string,en:string) => lang==='pt'?pt:en;
 const sectionFromHash = (): Section => {
   const value=window.location.hash.slice(1).split('/')[0];
@@ -101,6 +105,16 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
           <span className="main-icon-label">{item[lang]}</span>
         </button>)}
       </nav>
+      <section className="additional-sites" aria-labelledby="additional-sites-title">
+        <h2 id="additional-sites-title">{phrase(lang, 'Sites e ferramentas', 'Sites and tools')}</h2>
+        <div className="additional-site-links">
+          {additionalSites.map(site => (
+            <a className="additional-site-link" key={site.name} href={site.url}>
+              {site.name}<SiteIcon name="external" size={16}/>
+            </a>
+          ))}
+        </div>
+      </section>
     </main> : <>
       <header className="inner-header">
         <button className="brand-home" onClick={()=>nav('inicio')} aria-label={phrase(lang,'Página inicial','Home')} title={phrase(lang,'Página inicial','Home')}><SiteIcon name="home" size={19}/></button>
