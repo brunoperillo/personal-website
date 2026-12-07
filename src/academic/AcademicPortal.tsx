@@ -61,7 +61,7 @@ const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
           return (
             <div className="additional-site" key={site.id} onMouseEnter={() => setShowTooltips(true)} onFocus={() => setShowTooltips(true)}>
               <a className="additional-site-link" href={site.url} aria-describedby={descriptionId}>
-                <img src={`/logos/${site.id}.svg`} width="26" height="26" alt=""/>
+                <img src={site.id === 'reminiscencias' ? '/logos/reminiscencias.webp?v=2' : `/logos/${site.id}.svg`} width="26" height="26" alt=""/>
                 {site.name}<SiteIcon name="external" size={16}/>
               </a>
               <div className="additional-site-tooltip" id={descriptionId} role="tooltip">
