@@ -32,6 +32,15 @@ const additionalSites = [
       en: 'Create multiple-choice exams, generate answer sheets, and grade submissions.',
     },
   },
+  {
+    id: 'reminiscencias',
+    name: 'Reminiscências',
+    url: 'https://reminiscencias.brunoperillo.com/',
+    description: {
+      pt: 'Ciência, história e genealogia: explore as origens da humanidade, atlas interativos e a ancestralidade humana.',
+      en: 'Science, history, and genealogy: explore human origins, interactive atlases, and human ancestry.',
+    },
+  },
 ];
 const phrase = (lang:Lang,pt:string,en:string) => lang==='pt'?pt:en;
 const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
