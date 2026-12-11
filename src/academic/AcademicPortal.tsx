@@ -35,7 +35,7 @@ const additionalSites = [
   {
     id: 'origem-de-nos',
     name: 'Origem de Nós',
-    url: 'https://origem-de-nos.netlify.app/',
+    url: 'https://origemdenos.netlify.app/',
     description: {
       pt: 'Da história da Terra e da vida à evolução humana e à memória familiar.',
       en: 'From the history of Earth and life to human evolution and family history.',
