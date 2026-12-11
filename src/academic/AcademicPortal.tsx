@@ -33,9 +33,9 @@ const additionalSites = [
     },
   },
   {
-    id: 'reminiscencias',
+    id: 'origem-de-nos',
     name: 'Origem de Nós',
-    url: 'https://reminiscencias.brunoperillo.com/',
+    url: 'https://origem-de-nos.netlify.app/',
     description: {
       pt: 'Da história da Terra e da vida à evolução humana e à memória familiar.',
       en: 'From the history of Earth and life to human evolution and family history.',
@@ -61,7 +61,7 @@ const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
           return (
             <div className="additional-site" key={site.id} onMouseEnter={() => setShowTooltips(true)} onFocus={() => setShowTooltips(true)}>
               <a className="additional-site-link" href={site.url} aria-describedby={descriptionId}>
-                <img src={site.id === 'reminiscencias' ? '/logos/origem-de-nos.png?v=4' : `/logos/${site.id}.svg`} width="26" height="26" alt=""/>
+                <img src={site.id === 'origem-de-nos' ? '/logos/origem-de-nos.png?v=4' : `/logos/${site.id}.svg`} width="26" height="26" alt=""/>
                 {site.name}<SiteIcon name="external" size={16}/>
               </a>
               <div className="additional-site-tooltip" id={descriptionId} role="tooltip">
