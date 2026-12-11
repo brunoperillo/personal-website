@@ -34,11 +34,11 @@ const additionalSites = [
   },
   {
     id: 'reminiscencias',
-    name: 'Reminiscências',
+    name: 'Origem de Nós',
     url: 'https://reminiscencias.brunoperillo.com/',
     description: {
-      pt: 'Ciência, história e genealogia: explore as origens da humanidade, atlas interativos e a ancestralidade humana.',
-      en: 'Science, history, and genealogy: explore human origins, interactive atlases, and human ancestry.',
+      pt: 'Da história da Terra e da vida à evolução humana e à memória familiar.',
+      en: 'From the history of Earth and life to human evolution and family history.',
     },
   },
 ];
