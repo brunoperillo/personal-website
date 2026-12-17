@@ -1,10 +1,11 @@
 import React from 'react';
 
-type Kind = 'book'|'search'|'heart'|'file'|'user'|'lattes'|'orcid'|'home'|'external'|'play'|'code'|'arrow'|'globe';
+type Kind = 'book'|'search'|'heart'|'briefcase'|'file'|'user'|'lattes'|'orcid'|'home'|'external'|'play'|'code'|'arrow'|'globe';
 const paths: Record<Kind, React.ReactNode> = {
   book: <><path d="M12 7v14"/><path d="M3 18V4.8a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2V18h-5a4 4 0 0 0-4 3 4 4 0 0 0-4-3H3Z"/></>,
   search: <><path d="M9 3a6 6 0 0 1 6 6c0 5-6 10-6 10S3 14 3 9a6 6 0 0 1 6-6Z"/><path d="M9 6v6M6 9h6"/><path d="M14 16l6 5"/></>,
   heart: <><path d="M20.8 7.5c0 4.3-8.8 10.3-8.8 10.3S3.2 11.8 3.2 7.5a4.4 4.4 0 0 1 8.8 0 4.4 4.4 0 0 1 8.8 0Z"/><path d="M5 20h14"/></>,
+  briefcase: <><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></>,
   file: <><path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5M9 12h7M9 16h7M9 20h5"/></>,
   user: <><circle cx="12" cy="8" r="4"/><path d="M4 22c.4-5 3.2-7 8-7s7.6 2 8 7"/></>,
   lattes: <><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 7v10h8"/></>,

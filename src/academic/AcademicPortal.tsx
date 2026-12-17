@@ -2,14 +2,15 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AppContext } from 'App/AppContext';
 import { Email, GitHub, LinkedIn, Resume } from 'icons';
 import SiteIcon from './SiteIcon';
-import { courses, extension, profile, publications, research, doctoralDefense, Lang, t, Resource } from './content';
+import { administrativePositions, courses, extension, profile, publications, research, doctoralDefense, Lang, t, Resource } from './content';
 import './AcademicPortal.scss';
 
-type Section = 'inicio'|'ensino'|'pesquisa'|'extensao'|'publicacoes'|'sobre';
-const navigation: {id:Section;icon:'book'|'search'|'heart'|'file'|'user';pt:string;en:string}[] = [
+type Section = 'inicio'|'ensino'|'pesquisa'|'extensao'|'administrativo'|'publicacoes'|'sobre';
+const navigation: {id:Section;icon:'book'|'search'|'heart'|'briefcase'|'file'|'user';pt:string;en:string}[] = [
   {id:'ensino',icon:'book',pt:'Ensino',en:'Teaching'},
   {id:'pesquisa',icon:'search',pt:'Pesquisa',en:'Research'},
   {id:'extensao',icon:'heart',pt:'Extensão',en:'Outreach'},
+  {id:'administrativo',icon:'briefcase',pt:'Administrativo',en:'Administration'},
   {id:'publicacoes',icon:'file',pt:'Publicações',en:'Publications'},
   {id:'sobre',icon:'user',pt:'Sobre',en:'About'},
 ];
@@ -76,7 +77,7 @@ const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
 };
 const sectionFromHash = (): Section => {
   const value=window.location.hash.slice(1).split('/')[0];
-  const known:Section[]=['inicio','ensino','pesquisa','extensao','publicacoes','sobre'];
+  const known:Section[]=['inicio','ensino','pesquisa','extensao','administrativo','publicacoes','sobre'];
   return known.includes(value as Section)?value as Section:'inicio';
 };
 const open = (url:string) => url.startsWith('mailto:')?undefined:'_blank';
@@ -165,7 +166,7 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
       <header className="inner-header">
         <button className="brand-home" onClick={()=>nav('inicio')} aria-label={phrase(lang,'Página inicial','Home')} title={phrase(lang,'Página inicial','Home')}><SiteIcon name="home" size={19}/></button>
         <nav aria-label={phrase(lang,'Navegação principal','Primary navigation')}>
-          {navigation.map(item=><button className={section===item.id?'current':''} onClick={()=>nav(item.id)} key={item.id}>{item[lang]}</button>)}
+          {navigation.map(item=><button className={section===item.id?'current':''} aria-current={section===item.id?'page':undefined} onClick={()=>nav(item.id)} key={item.id}>{item[lang]}</button>)}
         </nav>
       </header>
       <main className="inner-main">
@@ -212,6 +213,26 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
               {item.code==='defesa'&&<a href="/apresentacoes/defesa-doutorado/index.html" className="action-link" target="_blank" rel="noopener noreferrer">{phrase(lang,'Apresentação','Presentation')} <SiteIcon name="external" size={15}/></a>}
             </article>)}
           </section>
+        </>}
+        {section==='administrativo'&&<>
+          <div className="section-heading">
+            <h1>{phrase(lang,'Posições administrativas','Administrative positions')}</h1>
+          </div>
+          <div className="administrative-groups">
+            {administrativePositions.map(group=>(
+              <section className="glass-panel administrative-group" key={group.id} aria-labelledby={`administrative-${group.id}`}>
+                <h2 id={`administrative-${group.id}`}>{t(group.institution,lang)}</h2>
+                <dl className="credential-list administrative-positions">
+                  {group.positions.map(position=>(
+                    <div key={position.title.pt}>
+                      <dt>{t(position.title,lang)}</dt>
+                      <dd>{t(position.period,lang)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
         </>}
         {section==='publicacoes'&&<>
           <div className="section-heading"><span className="eyebrow">{phrase(lang,'PRODUÇÃO ACADÊMICA','ACADEMIC OUTPUT')}</span><h1>{phrase(lang,'Publicações e apresentações','Publications and presentations')}</h1><p>{phrase(lang,'Produção acadêmica.','Academic publications.')}</p></div>

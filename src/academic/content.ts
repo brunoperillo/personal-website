@@ -6,6 +6,66 @@ export type Course = { slug: string; title: Localized; detail: Localized; kind: 
 export type Publication = { title: string; year: number; type: 'paper' | 'conference' | 'talk' | 'thesis' | 'dissertation'; venue?: string; doi?: string; pdf?: string; slides?: string; video?: string };
 export type Project = { title: Localized; description: Localized; url?: string; code: string; year: number; status: Localized; students: string[]; studentsNote?: Localized; role: 'coordinator' | 'participant' };
 export const t = (value: Localized, lang: Lang) => value[lang];
+export const administrativePositions: {
+  id: string;
+  institution: Localized;
+  positions: { title: Localized; period: Localized }[];
+}[] = [
+  {
+    id: 'ufci',
+    institution: { pt: 'UFCI-MG · Campus Varginha', en: 'UFCI-MG · Varginha Campus' },
+    positions: [
+      {
+        title: { pt: 'Integrante da Comissão de Laboratórios', en: 'Member of the Laboratory Committee' },
+        period: { pt: '2026', en: '2026' },
+      },
+      {
+        title: { pt: 'Coordenador de Estágios do Curso Técnico', en: 'Internship Coordinator for the Technical Program' },
+        period: { pt: '2025, 2026 e 2027', en: '2025, 2026 and 2027' },
+      },
+      {
+        title: { pt: 'Coordenador do Núcleo Incubador da Nascente do Campus Varginha', en: 'Coordinator of the Nascente Incubation Unit at Varginha Campus' },
+        period: { pt: '2026 e 2027', en: '2026 and 2027' },
+      },
+      {
+        title: { pt: 'Assessor para Desenvolvimento de Negócios da Empresa Júnior', en: 'Business Development Advisor to the Junior Enterprise' },
+        period: { pt: '2027', en: '2027' },
+      },
+      {
+        title: { pt: 'Integrante do Núcleo Docente Estruturante (NDE)', en: 'Member of the Curriculum Development Committee (NDE)' },
+        period: { pt: '2027', en: '2027' },
+      },
+    ],
+  },
+  {
+    id: 'rotary',
+    institution: { pt: 'Rotary Club de Varginha', en: 'Rotary Club of Varginha' },
+    positions: [
+      {
+        title: { pt: 'Vice-presidente', en: 'Vice President' },
+        period: { pt: '2026/2027', en: '2026/2027' },
+      },
+      {
+        title: { pt: 'Presidente da Comissão da Fundação Rotária', en: 'Rotary Foundation Committee Chair' },
+        period: { pt: '2026/2027', en: '2026/2027' },
+      },
+      {
+        title: { pt: 'Presidente eleito', en: 'President-elect' },
+        period: { pt: '2027/2028', en: '2027/2028' },
+      },
+    ],
+  },
+  {
+    id: 'asbrap',
+    institution: { pt: 'ASBRAP', en: 'ASBRAP' },
+    positions: [
+      {
+        title: { pt: '2º Tesoureiro', en: 'Second Treasurer' },
+        period: { pt: '2026 a 2028', en: '2026 to 2028' },
+      },
+    ],
+  },
+];
 export const profile = {
   name: 'Bruno Monserrat Perillo',
   title: {pt:'Professor e pesquisador em Computação',en:'Professor and Researcher in Computing'},
