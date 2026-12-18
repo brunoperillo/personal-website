@@ -10,7 +10,7 @@ const navigation: {id:Section;icon:'book'|'search'|'heart'|'briefcase'|'file'|'u
   {id:'ensino',icon:'book',pt:'Ensino',en:'Teaching'},
   {id:'pesquisa',icon:'search',pt:'Pesquisa',en:'Research'},
   {id:'extensao',icon:'heart',pt:'Extensão',en:'Outreach'},
-  {id:'administrativo',icon:'briefcase',pt:'Administrativo',en:'Administration'},
+  {id:'administrativo',icon:'briefcase',pt:'Atuação Institucional',en:'Institutional Engagement'},
   {id:'publicacoes',icon:'file',pt:'Publicações',en:'Publications'},
   {id:'sobre',icon:'user',pt:'Sobre',en:'About'},
 ];
@@ -20,8 +20,8 @@ const additionalSites = [
     name: 'CronoProva',
     url: 'https://cronoprova.netlify.app/',
     description: {
-      pt: 'Painel para projetar o relógio, a contagem regressiva e as orientações durante a prova.',
-      en: 'Project a clock, countdown, and instructions during an exam.',
+      pt: 'Relógio, contagem regressiva e orientações durante a prova.',
+      en: 'Clock, countdown, and instructions during exams.',
     },
   },
   {
@@ -29,8 +29,8 @@ const additionalSites = [
     name: 'Avalium',
     url: 'https://avalium.brunoperillo.com/',
     description: {
-      pt: 'Crie provas objetivas, gere cartões-resposta e corrija as avaliações.',
-      en: 'Create multiple-choice exams, generate answer sheets, and grade submissions.',
+      pt: 'Elaboração e correção de provas com cartões-resposta.',
+      en: 'Create and grade exams with answer sheets.',
     },
   },
   {
@@ -38,43 +38,28 @@ const additionalSites = [
     name: 'Origem de Nós',
     url: 'https://origemdenos.netlify.app/',
     description: {
-      pt: 'Da história da Terra e da vida à evolução humana e à memória familiar.',
-      en: 'From the history of Earth and life to human evolution and family history.',
+      pt: 'História da Terra, evolução humana e memória familiar.',
+      en: 'Earth history, human evolution, and family history.',
     },
   },
 ];
 const phrase = (lang:Lang,pt:string,en:string) => lang==='pt'?pt:en;
-const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => {
-  const [showTooltips,setShowTooltips] = useState(true);
-  useEffect(() => {
-    const dismissTooltips = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setShowTooltips(false);
-    };
-    window.addEventListener('keydown', dismissTooltips);
-    return () => window.removeEventListener('keydown', dismissTooltips);
-  }, []);
-  return (
+const AdditionalSites: React.FC<{lang:Lang}> = ({lang}) => (
     <section className="additional-sites" aria-labelledby="additional-sites-title">
-      <h2 id="additional-sites-title">{phrase(lang, 'Sites e ferramentas', 'Sites and tools')}</h2>
-      <div className="additional-site-links" data-tooltips={showTooltips}>
-        {additionalSites.map(site => {
-          const descriptionId = `tool-description-${site.id}`;
-          return (
-            <div className="additional-site" key={site.id} onMouseEnter={() => setShowTooltips(true)} onFocus={() => setShowTooltips(true)}>
-              <a className="additional-site-link" href={site.url} aria-describedby={descriptionId}>
-                <img src={site.id === 'origem-de-nos' ? '/logos/origem-de-nos.png?v=4' : `/logos/${site.id}.svg`} width="26" height="26" alt=""/>
-                {site.name}<SiteIcon name="external" size={16}/>
-              </a>
-              <div className="additional-site-tooltip" id={descriptionId} role="tooltip">
-                <span>{site.description[lang]}</span>
-              </div>
-            </div>
-          );
-        })}
+      <h2 id="additional-sites-title">{phrase(lang, 'Projetos digitais', 'Digital projects')}</h2>
+      <div className="additional-site-links">
+        {additionalSites.map(site => (
+          <a className={`additional-site-link project-${site.id}`} key={site.id} href={site.url}
+            aria-labelledby={`tool-name-${site.id}`} aria-describedby={`tool-description-${site.id}`}>
+            <img src={site.id === 'origem-de-nos' ? '/logos/origem-de-nos.png?v=4' : `/logos/${site.id}.svg`} width="40" height="40" alt=""/>
+            <span className="additional-site-name" id={`tool-name-${site.id}`}>{site.name}</span>
+            <SiteIcon name="external" size={18}/>
+            <span className="additional-site-description" id={`tool-description-${site.id}`}>{site.description[lang]}</span>
+          </a>
+        ))}
       </div>
     </section>
-  );
-};
+);
 const sectionFromHash = (): Section => {
   const value=window.location.hash.slice(1).split('/')[0];
   const known:Section[]=['inicio','ensino','pesquisa','extensao','administrativo','publicacoes','sobre'];
@@ -216,7 +201,7 @@ const AcademicPortal:React.FC<{lang:Lang}> = ({lang}) => {
         </>}
         {section==='administrativo'&&<>
           <div className="section-heading">
-            <h1>{phrase(lang,'Posições administrativas','Administrative positions')}</h1>
+            <h1>{phrase(lang,'Atuação Institucional','Institutional Engagement')}</h1>
           </div>
           <div className="administrative-groups">
             {administrativePositions.map(group=>(
