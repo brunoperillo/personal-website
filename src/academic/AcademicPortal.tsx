@@ -34,6 +34,15 @@ const additionalSites = [
     },
   },
   {
+    id: 'prisma-slides',
+    name: 'Prisma Slides',
+    url: 'https://prismaslides.netlify.app/',
+    description: {
+      pt: 'Criação e publicação de apresentações com Reveal.js.',
+      en: 'Create and publish presentations with Reveal.js.',
+    },
+  },
+  {
     id: 'origem-de-nos',
     name: 'Origem de Nós',
     url: 'https://origemdenos.netlify.app/',
